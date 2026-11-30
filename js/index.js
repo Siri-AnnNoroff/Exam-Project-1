@@ -28,6 +28,7 @@ function getPaginationNumbers(current, total) {
 }
 
 async function loadProducts() {
+  grid.textContent = "Loading products...";
   try {
     const products = await getProducts();
     if (categoryTag) {
@@ -89,7 +90,7 @@ loadProducts();
 
 async function fetchCarousel() {
   const carousel = document.getElementById("carousel");
-
+  carousel.textContent = "Loading products...";
   try {
     const products = await getProducts();
     buildCarousel(carousel, products.slice(0, 3));

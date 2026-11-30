@@ -27,7 +27,7 @@ if (isLoggedIn) {
   cta.href = "../index.html";
 
   const logOutBtn = document.createElement("button");
-  logOutBtn.classList.add("secondary-cta");
+  logOutBtn.classList.add("secondary-cta", "cta");
   logOutBtn.textContent = "Sign out";
   logOutBtn.addEventListener("click", () => {
     localStorage.removeItem("accessToken");
@@ -117,6 +117,9 @@ loginForm.addEventListener("submit", async (event) => {
     return;
   }
 
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Logging in...";
+
   try {
     const { accessToken, ...user } = await login(input);
     const apiKey = await buildApiKey(accessToken);
@@ -127,6 +130,12 @@ loginForm.addEventListener("submit", async (event) => {
       window.location.href = "../index.html";
     }, 1000);
   } catch (error) {
-    showMessage("User not found");
+    showMessage(
+      error.message === "Login failed."
+        ? "Wrong e-mail or password"
+        : "Something went wrong. Please try again",
+    );
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Log in";
   }
 });

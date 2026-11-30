@@ -39,45 +39,156 @@
       <section id="cart-section">
         <!--inserted by js-->
       </section>
-       <section id="total-section">
-          <!--inserted by JS-->
-        </section>
+      <section id="total-section">
+        <!--inserted by JS-->
+      </section>
       <section id="order-summary"></section>
       <h3>Shipping information</h3>
       <form class="checkout-form">
-          <label for="fname"></i>Name</label>
-            <input type="text" id="fname" name="firstname" placeholder="P. Sherman" required>
-          <label for="adr"> Address</label>
-            <input type="text" id="adr" name="address" placeholder="42 Wallaby Way" required>
-          <label for="zip">Zip code</label>
-            <input type="text" id="zip" name="zip" placeholder="2003" required>
-          <label for="city">City</label>
-            <input type="text" id="city" name="city" placeholder="Sydney" required>
-          <label for="country">Country</label>
-            <input type="text" id="country" name="couuntry" placeholder="Australia" required>
-      <h3>Payment options</h3>
-      <div class="payment-options">
-        <div class="payment-option">
-        <input type="radio" id="pay1" class="radio-btn" name="payment" required>
-          <label for="pay1"><i class="fa-brands fa-paypal"></i>Paypal</label>
+        <div class="label-row">
+          <label for="fname">Name</label>
+          <span class="tooltip-icon" tabindex="0" aria-describedby="name-tip">
+            ?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="name-tip"
+              >Name can only contain letters, spaces, periods, hyphens, and
+              apostrophes.</span
+            >
+          </span>
         </div>
+        <input
+          type="text"
+          id="fname"
+          name="firstname"
+          placeholder="P. Sherman"
+          required
+        />
+        <div class="label-row">
+          <label for="adr"> Address</label>
+          <span
+            class="tooltip-icon"
+            tabindex="0"
+            aria-describedby="address-tip"
+          >
+            ?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="address-tip"
+              >Address can only contain letters, numbers, spaces, periods,
+              commas, hyphens and apostrophes.</span
+            >
+          </span>
+        </div>
+        <input
+          type="text"
+          id="adr"
+          name="address"
+          placeholder="42 Wallaby Way"
+          required
+        />
+        <div class="label-row">
+          <label for="zip">Zip code</label>
+          <span
+            class="tooltip-icon"
+            tabindex="0"
+            aria-describedby="zipcode-tip"
+          >
+            ?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="zipcode-tip"
+              >Zip code can only contain letters, spaces, numbers, and
+              hyphens.</span
+            >
+          </span>
+        </div>
+        <input type="text" id="zip" name="zip" placeholder="2003" required />
+        <div class="label-row">
+          <label for="city">City</label>
+          <span class="tooltip-icon" tabindex="0" aria-describedby="city-tip">
+            ?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="city-tip"
+              >City can only contain letters, spaces, periods, hyphens, and
+              apostrophes.</span
+            >
+          </span>
+        </div>
+        <input
+          type="text"
+          id="city"
+          name="city"
+          placeholder="Sydney"
+          required
+        />
+        <div class="label-row">
+          <label for="country">Country</label>
+          <span
+            class="tooltip-icon"
+            tabindex="0"
+            aria-describedby="country-tip"
+          >
+            ?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="country-tip"
+              >Country can only contain letters, spaces, and hyphens.</span
+            >
+          </span>
+        </div>
+        <input
+          type="text"
+          id="country"
+          name="country"
+          placeholder="Australia"
+          required
+        />
+        <h3>Payment options</h3>
+        <div class="payment-options">
           <div class="payment-option">
-        <input type="radio" id="pay2" name="payment" required>
-          <label for="pay2">
-            <i class="fa-brands fa-google-pay"></i>Gpay</label>
-      </div>
+            <input
+              type="radio"
+              id="pay1"
+              class="radio-btn"
+              name="payment"
+              required
+            />
+            <label for="pay1"><i class="fa-brands fa-paypal"></i>Paypal</label>
+          </div>
           <div class="payment-option">
-        <input type="radio" id="pay3" name="payment" required>
-          <label for="pay3">
-            <i class="fa-brands fa-apple-pay"></i>Apple pay</label>
+            <input type="radio" id="pay2" name="payment" required />
+            <label for="pay2">
+              <i class="fa-brands fa-google-pay"></i>Gpay</label
+            >
+          </div>
+          <div class="payment-option">
+            <input type="radio" id="pay3" name="payment" required />
+            <label for="pay3">
+              <i class="fa-brands fa-apple-pay"></i>Apple pay</label
+            >
           </div>
         </div>
-            <button type="submit" class="cta" id="complete-purchase">Complete purchase</button>
+        <p id="form-message" role="alert" aria-live="polite"></p>
+        <button type="submit" class="cta" id="complete-purchase">
+          Complete purchase
+        </button>
       </form>
       <section>
-          <p class="register-text">Forgot something?</p>
-          <a href="../cart/index.html" class="secondary-cta">Back to cart</a>
-        </section>
+        <p class="register-text">Forgot something?</p>
+        <a href="../cart/index.html" class="secondary-cta cta">Back to cart</a>
+      </section>
     </main>
     <footer>
       <a href="../pages/ordering.html">Ordering</a>

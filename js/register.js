@@ -16,8 +16,10 @@ function showMessage(text, type = "error") {
 function validate({ name, email, password, confirmPassword }) {
   const errors = [];
 
-  if (!/^[\w]+$/.test(name)) {
-    errors.push("Name can only contain letters, numbers and underscores.");
+  if (!/^[\p{L}\p{N} .'-]+$/u.test(name)) {
+    errors.push(
+      "Name can only contain letters, numbers, underscores, and hyphens.",
+    );
   }
 
   if (!/^[\w\-.]+@stud\.noroff\.no$/i.test(email)) {
@@ -46,7 +48,8 @@ async function registerUser({ name, email, password }) {
 
   if (!response.ok) {
     console.log(json);
-    const apiMessage = "Registration failed. Please try again.";
+    const apiMessage =
+      json.errors?.[0]?.message ?? "Registration failed. Please try again.";
     throw new Error(apiMessage);
   }
 

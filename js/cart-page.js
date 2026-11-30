@@ -14,7 +14,7 @@ clearCartBtn.classList.add("cta-homepage", "secondary-cta", "cta");
 clearCartBtn.addEventListener("click", () => {
   setCart([]);
   displayCart();
-  showToast("Cart cleared", "success");
+  showToast("Cart cleared", "success", { showCta: false });
 });
 
 function removeFromCart(product) {

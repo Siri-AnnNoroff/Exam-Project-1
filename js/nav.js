@@ -14,7 +14,7 @@ export const categories = {
     "wearables",
   ],
   "gaming & toys": ["gaming", "toy"],
-  fashion: ["fashion", "accessories ", "bags", "glasses", "shoes"],
+  fashion: ["fashion", "accessories", "bags", "glasses", "shoes"],
   "jewelry & watches": ["jewelry", "watch", "watches"],
   beauty: ["beauty", "perfume", "shampoo", "skin care"],
 };

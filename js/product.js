@@ -15,7 +15,7 @@ async function fetchProduct() {
     singleProduct.textContent = "No product to show";
     return;
   }
-
+  singleProduct.textContent = "Loading product...";
   try {
     const response = await fetch(`${API}/${id}`);
     if (!response.ok) throw new Error(`HTTP error ${response.status}`);

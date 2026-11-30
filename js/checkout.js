@@ -6,6 +6,8 @@ const API = "https://v2.api.noroff.dev";
 const currencySymbol = "$";
 const cartSection = document.getElementById("cart-section");
 
+if (getCart().length === 0) window.location.replace("../cart/index.html");
+
 function listTop() {
   const productTop = document.createElement("span");
   productTop.textContent = "Product";
@@ -71,6 +73,40 @@ function calculateTotal() {
   return totalCost;
 }
 
+function validate({ name, address, zip, city, country }) {
+  const errors = [];
+
+  if (!/^[\p{L} .'-]+$/u.test(name)) {
+    errors.push(
+      "Name can only contain letters, spaces, periods, hyphens, and apostrophes.",
+    );
+  }
+
+  if (!/^[\p{L}\p{N} .,'-]+$/u.test(address)) {
+    errors.push(
+      "Address can only contain letters, numbers, spaces, periods, commas, hyphens and apostrophes.",
+    );
+  }
+
+  if (!/^[\p{L}\p{N} -]+$/u.test(zip)) {
+    errors.push(
+      "Zip code can only contain letters, spaces, numbers, and hyphens.",
+    );
+  }
+
+  if (!/^[\p{L} .'-]+$/u.test(city)) {
+    errors.push(
+      "City can only contain letters, spaces, periods, hyphens, and apostrophes.",
+    );
+  }
+
+  if (!/^[\p{L} -]+$/u.test(country)) {
+    errors.push("Country can only contain letters, spaces, and hyphens.");
+  }
+
+  return errors;
+}
+
 function displayTotal() {
   const totalSum = document.createElement("p");
   const shipping = document.createElement("p");
@@ -82,9 +118,33 @@ function displayTotal() {
   totalSection.appendChild(totalSum);
 }
 
+const message = document.querySelector("#form-message");
+
+function showMessage(text, type = "error") {
+  message.textContent = text;
+  message.style.color = type === "error" ? "crimson" : "green";
+}
+
 const form = document.querySelector(".checkout-form");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
+  showMessage("");
+
+  const formInput = new FormData(form);
+  const input = {
+    name: formInput.get("firstname"),
+    address: formInput.get("address"),
+    zip: formInput.get("zip"),
+    city: formInput.get("city"),
+    country: formInput.get("country"),
+  };
+
+  const errors = validate(input);
+  if (errors.length) {
+    showMessage(errors.join(" "));
+    return;
+  }
+  setCart([]);
   window.location.href = "../success/index.html";
 });
 

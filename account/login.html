@@ -22,12 +22,10 @@
   <body>
     <header>
       <h1 class="logo"><a href="../index.html"> Online shop</a></h1>
-
       <div class="icons">
         <a href="login.html" aria-label="Account">
           <i class="fa-regular fa-user"></i>
         </a>
-
         <a href="../cart/index.html" class="cart" aria-label="Cart">
           <i class="fa-solid fa-cart-shopping"></i>
           <span class="cart-badge">0</span>
@@ -37,15 +35,42 @@
     <main id="login">
       <h2>Log in</h2>
       <form id="login-form">
-        <label for="email">E-mail</label>
+        <div class="label-row">
+          <label for="email">E-mail</label>
+          <span class="tooltip-icon" tabindex="0" aria-describedby="email-tip">
+            ?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="email-tip"
+              >Email must be a valid @stud.noroff.no address.</span
+            >
+          </span>
+        </div>
         <input
           type="email"
           id="email"
           name="email"
           placeholder="youremail@example.com"
         />
-
-        <label for="password">Password</label>
+        <div class="label-row">
+          <label for="password">Password</label>
+          <span
+            class="tooltip-icon"
+            tabindex="0"
+            aria-describedby="password-tip"
+          >
+            ?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="password-tip"
+              >Password must be at least 8 characters.</span
+            >
+          </span>
+        </div>
         <input type="password" id="password" name="password" />
         <p id="form-message" role="alert" aria-live="polite"></p>
 

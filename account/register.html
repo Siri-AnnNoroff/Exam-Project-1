@@ -37,9 +37,34 @@
     <main class="register-page">
       <h2>Register new account</h2>
       <form id="registration-form">
-        <label for="name">Name:</label>
+        <div class="label-row">
+          <label for="name">Name</label>
+          <span class="tooltip-icon" tabindex="0" aria-describedby="name-tip"
+            >?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="name-tip"
+              >Name can only contain letters, spaces, periods, hyphens, and
+              apostrophes.</span
+            >
+          </span>
+        </div>
         <input type="text" id="name" autocomplete="name" name="name" required />
-        <label for="email">E-mail</label>
+        <div class="label-row">
+          <label for="email">E-mail</label>
+          <span class="tooltip-icon" tabindex="0" aria-describedby="email-tip"
+            >?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="email-tip"
+              >Email must be a valid @stud.noroff.no address.</span
+            >
+          </span>
+        </div>
         <input
           type="email"
           id="email"
@@ -48,8 +73,22 @@
           placeholder="youremail@example.com"
           required
         />
-
-        <label for="password">Password</label>
+        <div class="label-row">
+          <label for="password">Password</label>
+          <span
+            class="tooltip-icon"
+            tabindex="0"
+            aria-describedby="password-tip"
+            >?
+            <span
+              class="tooltip-container"
+              aria-hidden="true"
+              role="tooltip"
+              id="password-tip"
+              >Password must be at least 8 characters.</span
+            >
+          </span>
+        </div>
         <input
           type="password"
           id="password"
@@ -57,7 +96,7 @@
           name="password"
           required
         />
-        <label for="password">Confirm password</label>
+        <label for="confirm-password">Confirm password</label>
         <input
           type="password"
           id="confirm-password"
