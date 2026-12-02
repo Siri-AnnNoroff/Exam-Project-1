@@ -79,7 +79,7 @@ function buildSingleProduct(product) {
   const info = document.createElement("div");
   info.classList.add("product-info");
 
-  const name = document.createElement("h2");
+  const name = document.createElement("h1");
   name.classList.add("product-title");
   name.textContent = product.title;
 
@@ -166,7 +166,7 @@ function buildSingleProduct(product) {
   const reviewsSection = document.createElement("section");
   reviewsSection.classList.add("reviews-section");
 
-  const reviewsHeading = document.createElement("h2");
+  const reviewsHeading = document.createElement("h1");
   reviewsHeading.classList.add("reviews-heading");
   reviewsHeading.textContent = "REVIEWS";
   reviewsSection.appendChild(reviewsHeading);

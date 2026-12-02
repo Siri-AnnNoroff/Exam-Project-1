@@ -35,7 +35,7 @@ function productsInCart() {
     image.src = product.image.url;
     image.alt = product.image.alt;
 
-    const title = document.createElement("h3");
+    const title = document.createElement("h2");
     title.textContent = product.title;
     link.append(image, title);
 

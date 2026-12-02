@@ -50,7 +50,7 @@ header {
   text-decoration: underline;
 }
 
-h1 {
+.logo {
     font-size: clamp(1.6rem, 1rem + 2.5vw, 2rem);
     color: var(--light-text-color);
     font-family: "Cinzel";
@@ -58,16 +58,16 @@ h1 {
 
 }
 
-h2 {
+h1 {
     text-transform: uppercase;
-    font-size: clamp(1.1rem, 1rem + 1vw, 1.3rem);
+    font-size: clamp(1.3rem, 1rem + 1vw, 1.6rem);
     font-weight: 400;
 }
 
-h3 {
+h2 {
     text-transform: uppercase;
     font-weight: 400;
-    font-size: clamp(1.15rem, 1rem + 0.5vw, 1.2rem);
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
 }
 
 i {
@@ -441,7 +441,7 @@ input {
     font-size: clamp(1rem, 0.9rem + 0.3vw, 1.2rem);
 }
 
-.product-info h2 {
+.product-info h1 {
   margin: 0;
 }
 

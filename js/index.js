@@ -112,7 +112,7 @@ function createSlide(product) {
   imageLink.href = `product/index.html?id=${product.id}`;
   imageLink.appendChild(image);
 
-  const name = document.createElement("h3");
+  const name = document.createElement("h2");
   name.textContent = product.title;
 
   const productDetails = document.createElement("p");
@@ -215,7 +215,7 @@ function buildGrid(grid, product) {
   imageLink.href = `product/index.html?id=${product.id}`;
   imageLink.appendChild(productImage);
 
-  const name = document.createElement("h3");
+  const name = document.createElement("h2");
   name.textContent = product.title;
 
   const priceArea = document.createElement("div");

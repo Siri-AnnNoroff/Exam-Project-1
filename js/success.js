@@ -12,9 +12,9 @@ function getEmail() {
 }
 
 function buildSuccessPage() {
-  const h2 = document.createElement("h2");
-  h2.textContent = "Success!";
-  h2.classList.add("success-header");
+  const h1 = document.createElement("h1");
+  h1.textContent = "Success!";
+  h1.classList.add("success-header");
 
   const successIcon = document.createElement("i");
   successIcon.classList.add("fa-regular", "fa-star");
@@ -40,7 +40,7 @@ function buildSuccessPage() {
   backBtn.href = "../index.html";
   backBtn.textContent = "Back to products";
 
-  successPage.append(h2, successIcon, confirmationText, backBtn);
+  successPage.append(h1, successIcon, confirmationText, backBtn);
 }
 
 buildSuccessPage();
