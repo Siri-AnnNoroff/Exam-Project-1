@@ -26,17 +26,17 @@ if (isLoggedIn) {
   cta.textContent = "Back to products";
   cta.href = "../index.html";
 
-  const logOutBtn = document.createElement("button");
-  logOutBtn.classList.add("secondary-cta", "cta");
-  logOutBtn.textContent = "Sign out";
-  logOutBtn.addEventListener("click", () => {
+  const brand-nameutBtn = document.createElement("button");
+  brand-nameutBtn.classList.add("secondary-cta", "cta");
+  brand-nameutBtn.textContent = "Sign out";
+  brand-nameutBtn.addEventListener("click", () => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("apiKey");
     localStorage.removeItem("user");
     window.location.reload();
   });
 
-  ctaArea.append(cta, logOutBtn);
+  ctaArea.append(cta, brand-nameutBtn);
 
   loginPage.append(loginMessage, ctaArea);
 }
