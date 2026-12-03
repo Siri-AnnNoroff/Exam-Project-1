@@ -162,11 +162,11 @@ img {
 
 .carousel-slide {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   align-items: center;
-  flex: 0 0 95%;
-  margin: 2rem;
-  margin-bottom: 0;
+  min-width: 0;
+  flex: 0 0 100%;
+  padding: 2rem 2rem 0;
 }
 
 .carousel-slide img {
