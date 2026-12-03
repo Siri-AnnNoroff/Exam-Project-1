@@ -123,15 +123,9 @@ function buildSingleProduct(product) {
     cta.href = "../account/login.html";
   }
 
-  const cartBtn = document.createElement("a");
-  cartBtn.textContent = "Go to cart";
-  cartBtn.href = "../cart/index.html";
-  cartBtn.classList.add("secondary-cta", "cta");
-
   const ctaArea = document.createElement("div");
   ctaArea.classList.add("cta-area");
   ctaArea.appendChild(cta);
-  ctaArea.appendChild(cartBtn);
 
   info.append(
     name,
