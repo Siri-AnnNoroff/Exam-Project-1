@@ -43,11 +43,8 @@ async function buildNav() {
     const link = document.createElement("a");
     link.href = `${filterPage}?category=${encodeURIComponent(category)}`;
     link.textContent = category;
-    console.log(activeCategory);
-    console.log("This is: " + category);
     if (category === activeCategory) link.classList.add("active");
     nav.appendChild(link);
-    console.log(activeCategory);
   });
 }
 

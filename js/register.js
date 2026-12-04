@@ -47,7 +47,6 @@ async function registerUser({ name, email, password }) {
   const json = await response.json();
 
   if (!response.ok) {
-    console.log(json);
     const apiMessage =
       json.errors?.[0]?.message ?? "Registration failed. Please try again.";
     throw new Error(apiMessage);
