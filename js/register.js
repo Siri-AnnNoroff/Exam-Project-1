@@ -16,9 +16,9 @@ function showMessage(text, type = "error") {
 function validate({ name, email, password, confirmPassword }) {
   const errors = [];
 
-  if (!/^[\p{L}\p{N} .'-]+$/u.test(name)) {
+  if (!/^[\p{L}\p{N}_ ]+$/u.test(name)) {
     errors.push(
-      "Name can only contain letters, numbers, underscores, and hyphens.",
+      "Name can only contain letters, spaces, numbers and underscores.",
     );
   }
 
