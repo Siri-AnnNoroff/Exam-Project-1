@@ -160,7 +160,7 @@ function buildSingleProduct(product) {
   const reviewsSection = document.createElement("section");
   reviewsSection.classList.add("reviews-section");
 
-  const reviewsHeading = document.createElement("h1");
+  const reviewsHeading = document.createElement("h2");
   reviewsHeading.classList.add("reviews-heading");
   reviewsHeading.textContent = "REVIEWS";
   reviewsSection.appendChild(reviewsHeading);

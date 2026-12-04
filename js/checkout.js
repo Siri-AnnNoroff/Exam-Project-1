@@ -33,7 +33,7 @@ function productsInCart() {
 
     const image = document.createElement("img");
     image.src = product.image.url;
-    image.alt = product.image.alt;
+    image.alt = product.image.alt || product.title;
 
     const title = document.createElement("h2");
     title.textContent = product.title;

@@ -106,7 +106,7 @@ function createSlide(product) {
 
   const image = document.createElement("img");
   image.src = product.image.url;
-  image.alt = product.image.alt;
+  image.alt = product.image.alt || product.title;
 
   const imageLink = document.createElement("a");
   imageLink.href = `product/index.html?id=${product.id}`;
@@ -211,7 +211,7 @@ function buildGrid(grid, product) {
   const productImage = document.createElement("img");
   productImage.classList.add("grid-image");
   productImage.src = product.image.url;
-  productImage.alt = product.image.alt;
+  productImage.alt = product.image.alt || product.title;
 
   const imageLink = document.createElement("a");
   imageLink.href = `product/index.html?id=${product.id}`;
