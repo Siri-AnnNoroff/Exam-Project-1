@@ -101,6 +101,8 @@ function createSlide(product) {
   const image = document.createElement("img");
   image.src = product.image.url;
   image.alt = product.image.alt || product.title;
+  image.width = 640;
+  image.height = 640;
 
   const imageLink = document.createElement("a");
   imageLink.href = `product/index.html?id=${product.id}`;

@@ -11,7 +11,7 @@
 }
 
 html {
-    font-family: "Schibsted Grotesk";
+    font-family: "Schibsted Grotesk", system-ui, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     background-color: white;
     color: var(--dark-text-color);
     overflow-x: hidden;
@@ -55,7 +55,7 @@ header {
   align-items: center;
   font-size: clamp(1.6rem, 1rem + 2.5vw, 2rem);
   color: var(--light-text-color);
-  font-family: "Cinzel";
+  font-family: "Cinzel", Georgia, 'Times New Roman', Times, serif;
   font-weight: 500;
   gap: clamp(0.5rem, 2vw, 1rem);
 }
