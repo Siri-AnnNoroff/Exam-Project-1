@@ -163,12 +163,14 @@ function buildCarousel(carousel, products) {
   const prevBtn = document.createElement("button");
   prevBtn.classList.add("carousel-arrow", "prev-btn");
   prevBtn.setAttribute("aria-label", "Previous product");
+  prevBtn.textContent = "‹";
 
   const nextBtn = document.createElement("button");
   nextBtn.classList.add("carousel-arrow", "next-btn");
   nextBtn.setAttribute("aria-label", "Next product");
+  nextBtn.textContent = "›";
 
-  viewport.append(track, prevBtn, nextBtn);
+  viewport.append(track);
 
   const dotsArea = document.createElement("div");
   dotsArea.classList.add("carousel-dots");
@@ -182,7 +184,7 @@ function buildCarousel(carousel, products) {
     return dot;
   });
 
-  carousel.replaceChildren(viewport, dotsArea);
+  carousel.replaceChildren(prevBtn, viewport, nextBtn, dotsArea);
 
   function showSlide(index) {
     currentIndex = (index + products.length) % products.length;

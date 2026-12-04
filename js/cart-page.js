@@ -74,6 +74,10 @@ function productsInCart() {
     quantitySection.classList.add("quantity-section");
 
     const minusBtn = document.createElement("button");
+    minusBtn.setAttribute(
+      "aria-label",
+      `decrease quantity of item ${product.title}`,
+    );
     minusBtn.textContent = "-";
     minusBtn.addEventListener("click", () => removeFromCart(product));
 
@@ -81,6 +85,10 @@ function productsInCart() {
     quantityText.textContent = product.quantity;
 
     const plusBtn = document.createElement("button");
+    plusBtn.setAttribute(
+      "aria-label",
+      `increase quantity of item ${product.title}`,
+    );
     plusBtn.textContent = "+";
     plusBtn.addEventListener("click", () => {
       addToCart(product);
@@ -97,6 +105,7 @@ function productsInCart() {
       rowTotal.classList.add("onSale");
 
     const removeBtn = document.createElement("button");
+    removeBtn.setAttribute("aria-label", `remove ${product.title} from cart`);
     removeBtn.textContent = "x";
     removeBtn.classList.add("remove-product");
 
