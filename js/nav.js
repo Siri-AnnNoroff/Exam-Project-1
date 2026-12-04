@@ -1,5 +1,7 @@
 "use strict";
 
+import "./cart-logic.js";
+
 const filterPage = new URL("../index.html", import.meta.url).href;
 const API = "https://v2.api.noroff.dev/online-shop";
 
