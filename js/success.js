@@ -38,7 +38,7 @@ function buildSuccessPage() {
   const backBtn = document.createElement("a");
   backBtn.classList.add("cta");
   backBtn.href = "../index.html";
-  backBtn.textContent = "Back to products";
+  backBtn.textContent = "Return to products";
 
   successPage.append(h1, successIcon, confirmationText, backBtn);
 }

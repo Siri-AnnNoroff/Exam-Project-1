@@ -134,7 +134,7 @@ function displayTotal() {
     const homeLink = document.createElement("a");
     homeLink.href = `../index.html`;
     homeLink.classList.add("cta");
-    homeLink.textContent = "Back to products";
+    homeLink.textContent = "Return to products";
     totalSection.appendChild(homeLink);
     return;
   }

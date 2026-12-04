@@ -363,6 +363,10 @@ form {
 .register-text {
   text-transform: uppercase;
   margin-bottom: 16px;
+  align-items: center;
+  align-self: center;
+  align-content: center;
+  text-align: center;
 }
 
 input {
