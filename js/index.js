@@ -27,25 +27,18 @@ function getPaginationNumbers(current, total) {
   return [1, "…", current, "…", total];
 }
 
-async function loadProducts() {
-  grid.textContent = "Loading products...";
-  try {
-    const products = await getProducts();
-    if (categoryTag) {
-      grid.replaceChildren();
-      products
-        .filter((product) =>
-          product.tags.some((tag) => categoryTag.includes(tag.toLowerCase())),
-        )
-        .forEach((product) => buildGrid(grid, product));
-      pagination.hidden = true;
-    } else {
-      allProducts = products;
-      showGrid(1);
-    }
-  } catch (error) {
-    grid.textContent = "Could not load products";
-    console.error("Could not load products", error);
+function loadProducts(products) {
+  if (categoryTag) {
+    grid.replaceChildren();
+    products
+      .filter((product) =>
+        product.tags.some((tag) => categoryTag.includes(tag.toLowerCase())),
+      )
+      .forEach((product) => buildGrid(grid, product));
+    pagination.hidden = true;
+  } else {
+    allProducts = products;
+    showGrid(1);
   }
 }
 
@@ -85,20 +78,21 @@ function showGrid(page) {
 prevPageBtn.addEventListener("click", () => showGrid(currentPage - 1));
 nextPageBtn.addEventListener("click", () => showGrid(currentPage + 1));
 
-fetchCarousel();
-loadProducts();
-
-async function fetchCarousel() {
+async function initialFetch() {
   const carousel = document.getElementById("carousel");
   carousel.textContent = "Loading products...";
+  grid.textContent = "Loading products...";
   try {
     const products = await getProducts();
     buildCarousel(carousel, products.slice(0, 3));
+    loadProducts(products);
   } catch (error) {
     carousel.textContent = "Failed to load products";
+    grid.textContent = "";
     console.error("Failed to load products", error);
   }
 }
+initialFetch();
 
 function createSlide(product) {
   const slide = document.createElement("div");
