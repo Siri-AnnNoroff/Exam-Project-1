@@ -150,6 +150,7 @@ img {
   align-items: center;
   gap: 0.75rem;
   width: 100%;
+  min-height: 480px;
 }
 
 .carousel-viewport {
@@ -249,8 +250,8 @@ button {
 }
 
 .carousel-dot {
-    width: 12px;
-    height: 12px;
+    width: 24px;
+    height: 24px;
     padding: 0;
     border: 1px solid var(--dark-text-color);
     border-radius: 50%;
@@ -660,7 +661,10 @@ input {
     width: 100%;
     padding: 0.6rem 0 0;
   }
-
+  
+  #carousel {
+    min-height: 450px;
+  }
   .product-top {
     flex-direction: column;
     align-items: center;
@@ -702,6 +706,10 @@ input {
   .nav-bar {
     gap: 0.5rem 0.9rem;
     padding: 0.75rem 0;
+  }
+
+  #carousel {
+    min-height: 650px;
   }
 
   .carousel-slide {

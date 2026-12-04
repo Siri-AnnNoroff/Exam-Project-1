@@ -210,10 +210,15 @@ function buildGrid(grid, product) {
 
   const productImage = document.createElement("img");
   productImage.classList.add("grid-image");
+  productImage.loading = "lazy";
   productImage.src = product.image.url;
   productImage.alt = product.image.alt || product.title;
+  productImage.width = 640;
+  productImage.height = 640;
 
   const imageLink = document.createElement("a");
+  imageLink.setAttribute("aria-hidden", "true");
+  imageLink.tabIndex = -1;
   imageLink.href = `product/index.html?id=${product.id}`;
   imageLink.appendChild(productImage);
 
@@ -237,6 +242,7 @@ function buildGrid(grid, product) {
   }
 
   const cta = document.createElement("a");
+  cta.setAttribute("aria-label", `view ${product.title}`);
   cta.classList.add("cta-homepage", "cta");
   cta.textContent = "View product";
   cta.href = `product/index.html?id=${product.id}`;
